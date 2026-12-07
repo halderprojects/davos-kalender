@@ -42,10 +42,10 @@ jobs:
 
       - name: Datenbank-Migrationen ausführen
         if: ${{ inputs.migrate }}
-        run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+        run: supabase db push --remote --yes --password "$SUPABASE_DB_PASSWORD"
 
       - name: Edge Functions veröffentlichen
         if: ${{ inputs.functions }}
         run: |
-          supabase functions deploy admin-users --project-ref "$PROJECT_REF"
-          supabase functions deploy send-notification --project-ref "$PROJECT_REF"
+          supabase functions deploy admin-users --remote="$PROJECT_REF" --yes
+          supabase functions deploy send-notification --remote="$PROJECT_REF" --yes
