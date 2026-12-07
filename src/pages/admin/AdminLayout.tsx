@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { History, Mail, ScrollText, Settings2, Users } from 'lucide-react';
+import { History, Landmark, Mail, ScrollText, Settings2, Users } from 'lucide-react';
 import { PageHeader } from '../../components/Layout';
 
 const TABS = [
@@ -8,6 +8,7 @@ const TABS = [
   { to: '/verwaltung/einstellungen', label: 'Einstellungen', icon: Settings2 },
   { to: '/verwaltung/versandprotokoll', label: 'Versandprotokoll', icon: ScrollText },
   { to: '/verwaltung/verlauf', label: 'Änderungsverlauf', icon: History },
+  { to: '/verwaltung/zweitwohnungssteuer', label: 'Zweitwohnungssteuer', icon: Landmark },
 ];
 
 export function AdminLayout() {
