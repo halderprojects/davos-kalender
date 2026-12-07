@@ -1,0 +1,12 @@
+# Minimale Supabase-CLI-Konfiguration (wird vom GitHub-Workflow "Supabase deploy" genutzt).
+project_id = "davos-kalender"
+
+[auth]
+# Öffentliche Registrierung ist deaktiviert – Konten legt nur der Administrator an.
+enable_signup = false
+
+[functions.admin-users]
+verify_jwt = true
+
+[functions.send-notification]
+verify_jwt = true

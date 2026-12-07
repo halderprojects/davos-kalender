@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+
+/* ---------------------------------------------------------------
+   Alpine Farbpalette & Typografie
+   --------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --color-night-950: #060f1e;
+  --color-night-900: #0b1f3a;
+  --color-night-800: #12305a;
+  --color-night-700: #1e4e8c;
+  --color-night-600: #2f68ad;
+  --color-ice-50: #f4f9fd;
+  --color-ice-100: #e8f3fc;
+  --color-ice-200: #cfe6f7;
+  --color-ice-300: #a9d2f0;
+  --color-ice-400: #7fbbe6;
+  --color-slate-soft: #8a99ab;
+  --color-alert: #c2410c;
+
+  --shadow-glass: 0 10px 40px -10px rgb(6 15 30 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    @apply bg-night-900 text-ice-50 font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: rgb(127 187 230 / 0.4); }
+  input, select, textarea, button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--color-ice-300); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Glas-Elemente */
+  .glass {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+    border: 1px solid rgb(255 255 255 / 0.18);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .glass-strong {
+    background: linear-gradient(145deg, rgb(11 31 58 / 0.78), rgb(11 31 58 / 0.62));
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  .panel-light {
+    @apply bg-white/95 text-night-900 rounded-3xl;
+    box-shadow: 0 20px 60px -20px rgb(6 15 30 / 0.6);
+  }
+
+  /* Formulare (einheitlich) */
+  .field-label { @apply block text-sm font-medium text-night-800 mb-1.5; }
+  .field-input {
+    @apply w-full rounded-xl border border-night-900/15 bg-white px-3.5 py-2.5 text-night-900 placeholder:text-slate-400
+      transition focus:border-night-600 focus:ring-4 focus:ring-ice-200 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .field-input.invalid { @apply border-red-500 focus:ring-red-100; }
+  .field-error { @apply mt-1.5 text-sm text-red-600; }
+  .field-hint { @apply mt-1.5 text-xs text-slate-500; }
+  .dark-input {
+    @apply w-full rounded-xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-ice-200/60
+      transition focus:border-ice-300 focus:bg-white/15 focus:ring-4 focus:ring-ice-300/20 focus:outline-none;
+  }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
+  .card-title { @apply font-display text-2xl font-semibold tracking-tight; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em]; }
+
+  .table-clean { @apply w-full text-left text-sm; }
+  .table-clean th { @apply px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-slate-200; }
+  .table-clean td { @apply px-3 py-3 border-b border-slate-100 align-top; }
+  .table-clean tr:hover td { @apply bg-ice-50; }
+}
+
+/* Buttons (als Utilities, damit sie per @apply kombinierbar sind) */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] whitespace-nowrap;
+}
+@utility btn-primary { @apply btn bg-night-800 text-white hover:bg-night-700 shadow-lg shadow-night-900/20 hover:shadow-night-700/30; }
+@utility btn-ice { @apply btn bg-ice-100 text-night-900 hover:bg-white shadow-lg shadow-night-950/20; }
+@utility btn-ghost { @apply btn text-night-800 hover:bg-night-900/5; }
+@utility btn-ghost-light { @apply btn text-ice-100 hover:bg-white/10; }
+@utility btn-outline { @apply btn border border-night-900/15 text-night-800 bg-white hover:border-night-700 hover:text-night-700; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+
+/* ---------------------------------------------------------------
+   FullCalendar im alpinen Stil
+   --------------------------------------------------------------- */
+.fc {
+  --fc-border-color: rgb(15 39 66 / 0.09);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: rgb(232 243 252 / 0.6);
+  --fc-today-bg-color: rgb(207 230 247 / 0.45);
+  --fc-highlight-color: rgb(127 187 230 / 0.28);
+  --fc-event-border-color: transparent;
+  --fc-list-event-hover-bg-color: rgb(232 243 252 / 0.8);
+  color: var(--color-night-900);
+  font-size: 0.9rem;
+}
+.fc .fc-scrollgrid { border-radius: 18px; overflow: hidden; border-color: rgb(15 39 66 / 0.09); }
+.fc .fc-col-header-cell { padding: 10px 0; background: rgb(244 249 253 / 0.9); }
+.fc .fc-col-header-cell-cushion { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: #52637a; text-decoration: none; }
+.fc .fc-daygrid-day-number { font-weight: 600; color: #2a3d55; padding: 8px 10px; text-decoration: none; font-size: 0.85rem; }
+.fc .fc-day-today .fc-daygrid-day-number {
+  background: var(--color-night-800); color: white; border-radius: 999px; min-width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center; margin: 4px; padding: 0 6px;
+}
+.fc .fc-day-other .fc-daygrid-day-number { opacity: 0.4; }
+.fc .fc-daygrid-day { transition: background-color 0.15s; cursor: pointer; }
+.fc .fc-daygrid-day:hover { background: rgb(232 243 252 / 0.55); }
+.fc .fc-daygrid-day.is-occupied { background-image: linear-gradient(180deg, transparent 70%, rgb(30 78 140 / 0.05)); }
+.fc .fc-daygrid-event { border-radius: 8px; margin: 1px 4px 2px; padding: 0; border: 0; transition: transform 0.15s, box-shadow 0.15s; }
+.fc .fc-daygrid-event:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(6 15 30 / 0.45); }
+.fc .fc-daygrid-dayGridDay-view .fc-daygrid-event, .fc-dayGridDay-view .fc-daygrid-event { padding: 6px 8px; }
+.fc .fc-event-main { padding: 2px 6px; }
+.fc .fc-daygrid-more-link { font-size: 0.72rem; font-weight: 600; color: var(--color-night-700); }
+.fc .fc-list { border-radius: 18px; overflow: hidden; border-color: rgb(15 39 66 / 0.09); }
+.fc .fc-list-day-cushion { background: rgb(244 249 253 / 0.95); }
+.fc .fc-list-day-text, .fc .fc-list-day-side-text { color: var(--color-night-800); font-weight: 600; text-decoration: none; }
+.fc .fc-list-event { cursor: pointer; }
+.fc .fc-list-empty { background: transparent; }
+.fc .fc-list-empty-cushion { color: #64748b; }
+.fc-dayGridWeek-view .fc-daygrid-day-frame, .fc-dayGridDay-view .fc-daygrid-day-frame { min-height: 340px; }
+@media (max-width: 640px) {
+  .fc { font-size: 0.78rem; }
+  .fc .fc-daygrid-day-number { padding: 4px 5px; font-size: 0.75rem; }
+  .fc .fc-col-header-cell-cushion { letter-spacing: 0.04em; }
+  .fc .fc-event-main { padding: 1px 3px; }
+}
+
+/* Dezente Scrollbars */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(15 39 66 / 0.25) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

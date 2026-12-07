@@ -1,0 +1,51 @@
+# Richtet die Datenbank ein und veröffentlicht die Edge Functions in Supabase.
+# Start: GitHub → Actions → "Supabase einrichten" → "Run workflow".
+# Benötigte Secrets: SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD
+name: Supabase einrichten (Datenbank + Edge Functions)
+
+on:
+  workflow_dispatch:
+    inputs:
+      migrate:
+        description: 'Datenbank-Migrationen ausführen'
+        type: boolean
+        default: true
+      functions:
+        description: 'Edge Functions veröffentlichen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Secrets prüfen
+        run: |
+          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD PROJECT_REF; do
+            if [ -z "${!v}" ]; then echo "::error::Secret für $v fehlt (siehe README, Schritt 3b)."; exit 1; fi
+          done
+
+      - name: Projekt verknüpfen
+        run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Datenbank-Migrationen ausführen
+        if: ${{ inputs.migrate }}
+        run: supabase db push --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Edge Functions veröffentlichen
+        if: ${{ inputs.functions }}
+        run: |
+          supabase functions deploy admin-users --project-ref "$PROJECT_REF"
+          supabase functions deploy send-notification --project-ref "$PROJECT_REF"
