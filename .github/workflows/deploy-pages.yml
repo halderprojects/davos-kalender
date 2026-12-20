@@ -49,7 +49,7 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_USERNAME_EMAIL_DOMAIN: ${{ vars.USERNAME_EMAIL_DOMAIN || 'benutzer.davos.local' }}
           # Bei "benutzername.github.io" (Benutzerseite) ist der Pfad "/", sonst "/<repository>/"
-          VITE_BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
+          VITE_BASE_PATH: '/'
         run: npm run build
 
       - uses: actions/configure-pages@v5
