@@ -62,7 +62,7 @@ export function BookingFormModal({
   booking: Booking | null;
   prefill?: BookingPrefill;
   onClose: () => void;
-  onSaved: () => void;
+  onSaved: (saved?: Booking) => void;
 }) {
   const toast = useToast();
   const { profile } = useAuth();
@@ -226,7 +226,7 @@ export function BookingFormModal({
       const res = booking ? await updateBooking(booking.id, input) : await createBooking(input);
       discardDraft();
       toast.success(isEdit ? 'Änderungen gespeichert' : 'Aufenthalt erstellt', `${input.guest_first_name} ${input.guest_last_name}, ${formatDateCH(input.arrival)} – ${formatDateCH(input.departure)}`);
-      onSaved();
+      onSaved(res?.booking);
       onClose();
       await sendAfterSave(res.history_id, notify.selection);
     } catch (err) {
@@ -453,7 +453,7 @@ export function BookingFormModal({
           </div>
 
           {notify.allowed && (
-            <RecipientPicker recipients={notify.recipients} value={notify.selection} onChange={notify.setSelection} loading={notify.loading} />
+            <RecipientPicker recipients={notify.recipients} value={notify.selection} onChange={notify.setSelection} loading={notify.loading} lockedIds={notify.lockedIds} />
           )}
           <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
         </form>

@@ -62,7 +62,7 @@ export function RecipientsPage() {
         <div>
           <h2 className="card-title">E-Mail-Empfänger</h2>
           <p className="text-sm text-slate-500">
-            Gespeicherte Kontakte erscheinen beim Erstellen eines Aufenthalts als Auswahl. <Star className="inline h-3.5 w-3.5 text-amber-500" /> = Standardempfänger (automatisch vorausgewählt).
+            Gespeicherte Kontakte erscheinen beim Erstellen eines Aufenthalts als Auswahl. <Star className="inline h-3.5 w-3.5 text-amber-500" /> = Standardempfänger: bei einem neuen Aufenthalt immer Pflicht (nicht abwählbar), bei Änderungen und Löschungen vorausgewählt.
           </p>
         </div>
         <button

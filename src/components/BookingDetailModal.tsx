@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarPlus, Clock, Moon, NotebookPen, Pencil, Trash2, UserRound } from 'lucide-react';
+import { CalendarPlus, Clock, Moon, NotebookPen, Pencil, Tag, Trash2, UserRound } from 'lucide-react';
 import { deleteBooking, friendlyError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useBookings } from '../lib/bookings';
@@ -87,6 +87,9 @@ export function BookingDetailModal({ booking, onClose }: { booking: Booking; onC
           {!editable && <span className="chip bg-slate-100 text-slate-500">Nur Ansicht</span>}
         </div>
         <div className="divide-y divide-slate-100">
+          <InfoRow icon={<Tag className="h-4 w-4" />} label="Titel">
+            <strong>{booking.title}</strong>
+          </InfoRow>
           <InfoRow icon={<UserRound className="h-4 w-4" />} label="Hauptperson">
             <strong>{booking.guest_full_name}</strong>
           </InfoRow>

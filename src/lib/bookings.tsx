@@ -116,7 +116,16 @@ export function BookingsProvider({ children }: { children: ReactNode }) {
           booking={editing}
           prefill={formState.prefill}
           onClose={() => setFormState({ open: false, editId: null })}
-          onSaved={() => void refresh()}
+          onSaved={(saved) => {
+            // Sofort anzeigen (alle Seiten teilen diese Liste), danach mit der Datenbank abgleichen.
+            if (saved?.id) {
+              setBookings((prev) => {
+                const next = prev.some((x) => x.id === saved.id) ? prev.map((x) => (x.id === saved.id ? { ...x, ...saved } : x)) : [...prev, saved];
+                return next.sort((a, b) => a.arrival.localeCompare(b.arrival));
+              });
+            }
+            void refresh();
+          }}
         />
       )}
       {detail && <BookingDetailModal booking={detail} onClose={() => setDetailId(null)} />}

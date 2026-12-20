@@ -16,6 +16,7 @@ import { SettingsPage } from './pages/admin/SettingsPage';
 import { EmailLogPage } from './pages/admin/EmailLogPage';
 import { HistoryPage } from './pages/admin/HistoryPage';
 import { TaxListPage } from './pages/admin/TaxListPage';
+import { DocumentsPage } from './pages/admin/DocumentsPage';
 
 function Gate() {
   const { loading, session, profile, isAdmin } = useAuth();
@@ -49,6 +50,7 @@ function Gate() {
               <Route path="versandprotokoll" element={<EmailLogPage />} />
               <Route path="verlauf" element={<HistoryPage />} />
               <Route path="zweitwohnungssteuer" element={<TaxListPage />} />
+              <Route path="dokumente" element={<DocumentsPage />} />
             </Route>
           )}
           <Route path="*" element={<Navigate to="/" replace />} />

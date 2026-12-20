@@ -62,7 +62,7 @@ export function StaysPage() {
                       <span className="h-12 w-1.5 shrink-0 rounded-full" style={{ background: b.color }} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-semibold text-night-900">
-                          Aufenthalt: {b.guest_full_name}
+                          {b.title}
                           {isNow && <span className="ml-2 chip bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">aktuell</span>}
                         </p>
                         <p className="text-sm text-slate-600">
@@ -70,7 +70,7 @@ export function StaysPage() {
                           {nightsLabel(nightsBetween(b.arrival, b.departure))}
                         </p>
                         <p className="truncate text-xs text-slate-400">
-                          {b.title} · erstellt von {creatorName(b.created_by)}
+                          Hauptperson: {b.guest_full_name} · erstellt von {creatorName(b.created_by)}
                         </p>
                       </div>
                       <StatusBadge status={b.status} />

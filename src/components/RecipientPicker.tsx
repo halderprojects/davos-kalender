@@ -18,6 +18,8 @@ export function useNotificationSetup(event: NotifyEvent) {
   const [recipients, setRecipients] = useState<SelectableRecipient[]>([]);
   const [selection, setSelection] = useState<NotificationSelection>({ enabled: false, recipientIds: [], manualEmails: [], attachIcs: true });
   const [loading, setLoading] = useState(true);
+  /** Pflichtempfänger: Bei Neuanlage sind die Standardempfänger (Stern) fest angekreuzt. */
+  const [lockedIds, setLockedIds] = useState<string[]>([]);
   const allowed = Boolean(settings?.email_enabled && (isAdmin || settings?.users_can_notify));
 
   useEffect(() => {
@@ -31,12 +33,14 @@ export function useNotificationSetup(event: NotifyEvent) {
         const [list, prefs] = await Promise.all([fetchSelectableRecipients(), fetchPrefs(profile.id).catch(() => null)]);
         if (cancelled) return;
         setRecipients(list);
+        const mandatory = event === 'create' ? list.filter((r) => r.is_default).map((r) => r.id) : [];
+        setLockedIds(mandatory);
         const defaults = new Set(list.filter((r) => r.is_default).map((r) => r.id));
         prefs?.preselected_recipient_ids?.forEach((id) => list.some((r) => r.id === id) && defaults.add(id));
         const ruleDefault = event === 'create' ? settings.notify_on_create : event === 'update' ? settings.notify_on_update : settings.notify_on_delete;
         const personal = event === 'create' ? prefs?.notify_on_create : event === 'update' ? prefs?.notify_on_update : prefs?.notify_on_delete;
         setSelection({
-          enabled: (personal ?? ruleDefault) && (defaults.size > 0 || list.length > 0),
+          enabled: mandatory.length > 0 || ((personal ?? ruleDefault) && (defaults.size > 0 || list.length > 0)),
           recipientIds: [...defaults],
           manualEmails: [],
           attachIcs: prefs?.attach_ics ?? settings.attach_ics_default,
@@ -52,7 +56,13 @@ export function useNotificationSetup(event: NotifyEvent) {
     };
   }, [allowed, profile, settings, event]);
 
-  return { allowed, recipients, selection, setSelection, loading };
+  // Pflichtempfänger lassen sich nicht abwählen, und der Versand bleibt eingeschaltet.
+  const setLockedSelection = (v: NotificationSelection) => {
+    if (!lockedIds.length) return setSelection(v);
+    setSelection({ ...v, enabled: true, recipientIds: [...new Set([...lockedIds, ...v.recipientIds])] });
+  };
+
+  return { allowed, recipients, selection, setSelection: setLockedSelection, loading, lockedIds };
 }
 
 /** Versendet nach dem Speichern und meldet das Ergebnis deutlich. */
@@ -88,12 +98,14 @@ export function RecipientPicker({
   onChange,
   loading,
   title = 'E-Mail-Benachrichtigung',
+  lockedIds = [],
 }: {
   recipients: SelectableRecipient[];
   value: NotificationSelection;
   onChange: (v: NotificationSelection) => void;
   loading?: boolean;
   title?: string;
+  lockedIds?: string[];
 }) {
   const { settings, isAdmin } = useAuth();
   const [draft, setDraft] = useState('');
@@ -101,7 +113,10 @@ export function RecipientPicker({
   const manualAllowed = isAdmin || Boolean(settings?.users_can_add_manual_emails);
   const maxManual = isAdmin ? 20 : settings?.max_manual_emails ?? 0;
 
+  const mailLocked = lockedIds.length > 0;
+
   const toggle = (id: string) => {
+    if (lockedIds.includes(id)) return;
     const ids = value.recipientIds.includes(id) ? value.recipientIds.filter((x) => x !== id) : [...value.recipientIds, id];
     onChange({ ...value, recipientIds: ids });
   };
@@ -130,6 +145,7 @@ export function RecipientPicker({
             <span className="block text-sm font-semibold text-night-900">{title}</span>
             <span className="block text-xs text-slate-500">
               {value.enabled ? (total ? `${total} Empfänger ausgewählt` : 'Bitte Empfänger auswählen') : 'Keine E-Mail senden'}
+              {mailLocked && ' · Pflicht bei Neuanlage'}
             </span>
           </span>
         </span>
@@ -137,6 +153,8 @@ export function RecipientPicker({
           type="checkbox"
           className="h-5 w-5 rounded accent-night-700"
           checked={value.enabled}
+          disabled={mailLocked}
+          title={mailLocked ? 'Bei einem neuen Aufenthalt wird immer eine E-Mail versendet.' : undefined}
           onChange={(e) => onChange({ ...value, enabled: e.target.checked })}
         />
       </label>
@@ -149,20 +167,33 @@ export function RecipientPicker({
             <p className="text-sm text-slate-500">Es sind noch keine gespeicherten Empfänger hinterlegt.</p>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
-              {recipients.map((r) => (
+              {recipients.map((r) => {
+                const locked = lockedIds.includes(r.id);
+                return (
                 <label
                   key={r.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border bg-white px-3 py-2.5 transition hover:border-night-600 ${
+                  title={locked ? 'Pflichtempfänger – kann bei Neuanlage nicht abgewählt werden.' : undefined}
+                  className={`flex items-start gap-3 rounded-xl border bg-white px-3 py-2.5 transition ${locked ? 'cursor-not-allowed' : 'cursor-pointer hover:border-night-600'} ${
                     value.recipientIds.includes(r.id) ? 'border-night-600 ring-2 ring-ice-200' : 'border-slate-200'
                   }`}
                 >
-                  <input type="checkbox" className="mt-0.5 h-4 w-4 accent-night-700" checked={value.recipientIds.includes(r.id)} onChange={() => toggle(r.id)} />
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-4 w-4 accent-night-700"
+                    checked={locked || value.recipientIds.includes(r.id)}
+                    disabled={locked}
+                    onChange={() => toggle(r.id)}
+                  />
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium text-night-900">{r.label}</span>
+                    <span className="block text-sm font-medium text-night-900">
+                      {r.label}
+                      {locked && <span className="ml-1.5 text-xs font-normal text-slate-500">(Pflicht)</span>}
+                    </span>
                     {r.description && <span className="block truncate text-xs text-slate-500">{r.description}</span>}
                   </span>
                 </label>
-              ))}
+                );
+              })}
             </div>
           )}
 
