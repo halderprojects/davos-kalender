@@ -301,7 +301,7 @@ export function BookingFormModal({
                     setTouched((t) => ({ ...t, firstName: true }));
                     set('firstName', normalizeName(values.firstName));
                   }}
-                  placeholder="z. B. Sven"
+                  placeholder="z.B. Max"
                   aria-invalid={Boolean(show('firstName'))}
                 />
                 {show('firstName') && <p className="field-error">{show('firstName')}</p>}
@@ -320,7 +320,7 @@ export function BookingFormModal({
                     setTouched((t) => ({ ...t, lastName: true }));
                     set('lastName', normalizeName(values.lastName));
                   }}
-                  placeholder="z. B. Müller"
+                  placeholder="z.B. Mustermann"
                   aria-invalid={Boolean(show('lastName'))}
                 />
                 {show('lastName') && <p className="field-error">{show('lastName')}</p>}
