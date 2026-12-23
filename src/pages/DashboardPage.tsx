@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BedDouble, CalendarDays, CalendarRange, DoorOpen, Plus, Sparkles } from 'lucide-react';
+import { ArrowRight, BedDouble, CalendarDays, DoorOpen, Luggage, Plus, Sparkles } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { useBookings } from '../lib/bookings';
 import { addDays, findFreeGaps, formatDateCH, nightsBetween, nightsLabel, stayOnDay, todayInZurich, weekdayShort } from '../lib/shared';
@@ -14,6 +14,14 @@ function greeting(): string {
   if (h < 11) return 'Guten Morgen';
   if (h < 17) return 'Guten Tag';
   return 'Guten Abend';
+}
+
+/** Abstand zu einem künftigen Tag in Worten */
+function inDays(from: string, to: string): string {
+  const n = nightsBetween(from, to);
+  if (n === 1) return 'morgen';
+  if (n === 2) return 'übermorgen';
+  return `in ${n} Tagen`;
 }
 
 function StatCard({ icon, label, value, hint, delay = 0 }: { icon: React.ReactNode; label: string; value: React.ReactNode; hint?: React.ReactNode; delay?: number }) {
@@ -30,13 +38,16 @@ function StatCard({ icon, label, value, hint, delay = 0 }: { icon: React.ReactNo
 }
 
 export function DashboardPage() {
-  const { profile } = useAuth();
+  const { profile, isAdmin } = useAuth();
   const { bookings, loading, openCreate, openDetail } = useBookings();
   const today = todayInZurich();
   const monthLabel = new Intl.DateTimeFormat('de-CH', { month: 'long', year: 'numeric', timeZone: 'Europe/Zurich' }).format(new Date());
 
   const active = useMemo(() => bookings.filter((b) => b.status !== 'storniert'), [bookings]);
   const upcoming = useMemo(() => active.filter((b) => b.arrival > today), [active, today]);
+  // Eigener Aufenthalt: man ist selbst Hauptperson oder hat ihn eingetragen. Administratoren tragen oft für andere ein, dort zählt nur der Name.
+  const myName = profile ? `${profile.first_name} ${profile.last_name}`.trim().toLowerCase() : '';
+  const myNext = upcoming.find((b) => b.guest_full_name.toLowerCase() === myName || (!isAdmin && b.created_by === profile?.id));
   const { current, departingToday } = useMemo(() => stayOnDay(active, today), [active, today]);
   const nextFree = useMemo(() => findFreeGaps(active, today, addDays(today, 365))[0], [active, today]);
 
@@ -68,18 +79,22 @@ export function DashboardPage() {
           value={current.length ? current.map((c) => c.guest_full_name).join(', ') : 'Frei'}
           hint={
             current.length
-              ? `bis ${formatDateCH(current[0].departure)} (Abreise)`
+              ? current.map((c) => `${formatDateCH(c.arrival).slice(0, 6)} – ${formatDateCH(c.departure)} · ${nightsLabel(nightsBetween(c.arrival, c.departure))}`).join(', ')
               : departingToday.length
                 ? `Heute Abreise: ${departingToday.map((d) => d.guest_full_name).join(', ')}`
                 : 'Derzeit kein Aufenthalt'
           }
         />
         <StatCard
-          icon={<CalendarRange className="h-4 w-4" />}
-          label="Belegter Zeitraum"
+          icon={<Luggage className="h-4 w-4" />}
+          label="Dein nächster Aufenthalt"
           delay={60}
-          value={current.length ? `${formatDateCH(current[0].arrival).slice(0, 6)} – ${formatDateCH(current[0].departure).slice(0, 6)}` : '—'}
-          hint={current.length ? nightsLabel(nightsBetween(current[0].arrival, current[0].departure)) : 'Keine laufende Belegung'}
+          value={myNext ? inDays(today, myNext.arrival) : '—'}
+          hint={
+            myNext
+              ? `${formatDateCH(myNext.arrival).slice(0, 6)} – ${formatDateCH(myNext.departure)}${myNext.guest_full_name.toLowerCase() === myName ? '' : ` · ${myNext.guest_full_name}`}`
+              : 'Noch keiner geplant'
+          }
         />
         <StatCard
           icon={<Sparkles className="h-4 w-4" />}
@@ -100,7 +115,8 @@ export function DashboardPage() {
       <DocumentsCard />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <section className="glass animate-rise rounded-[28px] p-3 sm:p-5" aria-label="Kalender">
+        {/* Nur einblenden: Beim Vergrössern (animate-rise) würde FullCalendar zu schmale Balken messen. */}
+        <section className="glass animate-fade-in rounded-[28px] p-3 sm:p-5" aria-label="Kalender">
           {loading ? <div className="rounded-3xl bg-white/90"><LoadingBlock label="Kalender wird geladen …" /></div> : <CalendarView bookings={bookings} />}
         </section>
 
@@ -147,7 +163,7 @@ export function DashboardPage() {
               <p className="text-xs text-slate-500">Nächste Anreise</p>
               <p className="font-semibold">{upcoming[0].guest_full_name}</p>
               <div className="mt-1 flex items-center justify-between">
-                <span className="text-sm">in {nightsBetween(today, upcoming[0].arrival)} Tagen</span>
+                <span className="text-sm">{inDays(today, upcoming[0].arrival)}</span>
                 <StatusBadge status={upcoming[0].status} />
               </div>
             </div>

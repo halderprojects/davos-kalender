@@ -23,7 +23,7 @@ export function CalendarPage() {
       {searching && (
         <div className="glass mb-4 animate-fade-in rounded-3xl p-4 text-white">
           <p className="mb-2 text-sm text-ice-100">
-            {filtered.length === 0 ? 'Keine passenden Aufenthalte gefunden.' : `${filtered.length} passende Aufenthalte – zum Öffnen anklicken:`}
+            {filtered.length === 0 ? 'Keine passenden Aufenthalte gefunden.' : `${filtered.length === 1 ? '1 passender Aufenthalt' : `${filtered.length} passende Aufenthalte`} – zum Öffnen anklicken:`}
           </p>
           <div className="flex flex-wrap gap-2">
             {filtered.slice(0, 20).map((b) => (
@@ -39,7 +39,7 @@ export function CalendarPage() {
         {loading ? <div className="rounded-3xl bg-white/90"><LoadingBlock /></div> : <CalendarView bookings={filtered} />}
       </section>
       <p className="mt-3 text-center text-xs text-ice-100/70">
-        Tipp: Auf einen freien Tag klicken oder mehrere Tage markieren, um einen neuen Aufenthalt anzulegen. Am Smartphone kurz gedrückt halten.
+        Tipp: Auf einen freien Tag klicken oder mehrere Tage markieren, um einen neuen Aufenthalt anzulegen. Am Smartphone kurz gedrückt halten, zum Blättern nach links oder rechts wischen.
       </p>
     </div>
   );
