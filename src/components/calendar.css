@@ -1,0 +1,15 @@
+/* Halbe An- und Abreisetage (siehe calendarLayout.ts). --stay-days = Tage des Balkenstücks in dieser Zeile. */
+.fc .fc-daygrid-event.stay-segment { --half-day: calc(50% / var(--stay-days, 1)); margin-left: 0; margin-right: 0; }
+.fc .fc-daygrid-event.stay-segment.fc-event-start { margin-left: calc(var(--half-day) + 1px); }
+.fc .fc-daygrid-event.stay-segment.stay-departs { margin-right: calc(var(--half-day) * -1 + 1px); }
+.fc .fc-daygrid-event.stay-segment:not(.stay-departs) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fc .fc-daygrid-event.stay-segment:not(.fc-event-start) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+/* Reststück am Zeilenanfang: ohne eigene Höhe, damit eine Anreise am selben Tag daneben Platz findet. */
+.fc .fc-daygrid-event.stay-rest { height: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+.fc .fc-daygrid-event.stay-rest .fc-event-main { padding: 0; }
+.stay-rest-bar { position: absolute; left: 0; top: 2px; width: calc(50% - 1px); overflow: hidden; border-radius: 0 8px 8px 0; padding: 2px 6px; }
+.fc-dayGridDay-view .stay-rest-bar { padding: 8px 14px; }
+
+/* Waagrechtes Wischen wechselt den Zeitraum, senkrechtes Scrollen und Zoomen bleiben beim Browser. */
+.calendar-swipe { touch-action: pan-y pinch-zoom; }

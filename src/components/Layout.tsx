@@ -101,7 +101,7 @@ export function Layout() {
       </main>
 
       {/* Mobile Navigation */}
-      <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 flex items-center justify-around rounded-full px-2 py-1.5 md:hidden" aria-label="Mobile Navigation">
+      <nav className="glass-strong fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center justify-around rounded-full px-2 py-1.5 md:hidden" aria-label="Mobile Navigation">
         {NAV.map((n) => (
           <MobileLink key={n.to} to={n.to} end={n.end} icon={<n.icon className="h-5 w-5" />} label={n.label} />
         ))}
