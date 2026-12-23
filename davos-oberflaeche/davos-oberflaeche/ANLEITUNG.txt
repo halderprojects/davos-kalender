@@ -1,0 +1,10 @@
+Jeden Ordner aus diesem ZIP einzeln hochladen. Den Link im Browser öffnen, den INHALT des Ordners
+(alle Dateien darin, nicht den Ordner selbst) in das Feld ziehen und auf "Commit changes" klicken.
+
+1-components     https://github.com/halderprojects/davos-kalender/upload/main/src/components
+2-pages          https://github.com/halderprojects/davos-kalender/upload/main/src/pages
+3-public         https://github.com/halderprojects/davos-kalender/upload/main/public
+4-oberste-ebene  https://github.com/halderprojects/davos-kalender/upload/main
+
+Danach unter "Actions" warten, bis "Website veröffentlichen" grün ist, und die Website neu laden.
+In Supabase ist nichts zu tun.
