@@ -150,7 +150,7 @@ export function TaxListPage() {
         <EmptyState icon={<Landmark className="h-6 w-6" />} title="Keine Aufenthalte im gewählten Zeitraum" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="table-clean min-w-[760px]">
+          <table className="table-clean table-stack sm:min-w-[760px]">
             <thead>
               <tr>
                 <th>Nr.</th>
@@ -164,15 +164,15 @@ export function TaxListPage() {
             <tbody>
               {rows.map((r, i) => (
                 <tr key={r.id}>
-                  <td className="text-slate-500">{i + 1}</td>
-                  <td className="font-medium text-night-900">{r.person}</td>
-                  <td className="whitespace-nowrap">{formatDateCH(r.arrival)}</td>
-                  <td className="whitespace-nowrap">{formatDateCH(r.departure)}</td>
-                  <td className="text-right" title={r.partly ? `Gesamter Aufenthalt: ${r.nightsTotal} Nächte` : undefined}>
+                  <td data-label="Nr." className="text-slate-500">{i + 1}</td>
+                  <td data-label="Hauptperson" className="font-medium text-night-900">{r.person}</td>
+                  <td data-label="Von (Anreise)" className="whitespace-nowrap">{formatDateCH(r.arrival)}</td>
+                  <td data-label="Bis (Abreise)" className="whitespace-nowrap">{formatDateCH(r.departure)}</td>
+                  <td data-label="Nächte" className="text-right" title={r.partly ? `Gesamter Aufenthalt: ${r.nightsTotal} Nächte` : undefined}>
                     {r.nightsInPeriod}
                     {r.partly && '*'}
                   </td>
-                  <td className="text-slate-600">{addr}</td>
+                  <td data-label="Ort" className="text-slate-600">{addr}</td>
                 </tr>
               ))}
             </tbody>
@@ -181,7 +181,7 @@ export function TaxListPage() {
                 <td colSpan={4} className="font-semibold text-night-900">
                   Total: {rows.length} Aufenthalt{rows.length === 1 ? '' : 'e'}
                 </td>
-                <td className="text-right font-semibold text-night-900">{totalNights}</td>
+                <td data-label="Nächte" className="text-right font-semibold text-night-900">{totalNights}</td>
                 <td />
               </tr>
             </tfoot>

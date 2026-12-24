@@ -66,7 +66,7 @@ export function EmailLogPage() {
             Alle versendeten Benachrichtigungen. {failedOpen > 0 && <strong className="text-red-600">{failedOpen} fehlgeschlagen und noch offen.</strong>}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <select className="field-input w-44" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
             <option value="">Alle</option>
             <option value="gesendet">Erfolgreich</option>
@@ -85,7 +85,7 @@ export function EmailLogPage() {
         <EmptyState icon={<Inbox className="h-6 w-6" />} title="Noch keine E-Mails versendet" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="table-clean min-w-[860px]">
+          <table className="table-clean table-stack sm:min-w-[860px]">
             <thead>
               <tr>
                 <th>Zeitpunkt</th>
@@ -101,18 +101,20 @@ export function EmailLogPage() {
                 const open = e.status === 'fehlgeschlagen' && e.delivery_id && deliveryStatus[e.delivery_id] === 'fehlgeschlagen';
                 return (
                   <tr key={e.id}>
-                    <td className="whitespace-nowrap text-xs text-slate-600">
+                    <td data-label="Zeitpunkt" className="whitespace-nowrap text-xs text-slate-600">
                       {new Date(e.sent_at).toLocaleString('de-CH', { timeZone: 'Europe/Zurich', dateStyle: 'short', timeStyle: 'short' })}
                     </td>
-                    <td className="text-slate-700">{e.recipient_email}</td>
-                    <td>
-                      <span className="block text-night-900">{bookingRef(e)}</span>
-                      <span className="block max-w-xs truncate text-xs text-slate-400" title={e.subject}>
-                        {e.subject}
-                      </span>
+                    <td data-label="Empfänger" className="text-slate-700">{e.recipient_email}</td>
+                    <td data-label="Aufenthalt">
+                      <div className="min-w-0">
+                        <span className="block text-night-900">{bookingRef(e)}</span>
+                        <span className="block max-w-xs text-xs text-slate-400 sm:truncate" title={e.subject}>
+                          {e.subject}
+                        </span>
+                      </div>
                     </td>
-                    <td>{ACTION_LABELS[e.event]}</td>
-                    <td>
+                    <td data-label="Anlass">{ACTION_LABELS[e.event]}</td>
+                    <td data-label="Status">
                       {e.status === 'gesendet' ? (
                         <span className="chip bg-emerald-50 text-emerald-700">
                           <CheckCircle2 className="h-3.5 w-3.5" /> Gesendet

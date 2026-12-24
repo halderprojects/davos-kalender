@@ -120,14 +120,14 @@ export function DocumentsPage() {
                 <FileText className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-night-900">{d.title}</p>
-                <p className="truncate text-xs text-slate-500">
+                <p className="break-words font-semibold text-night-900">{d.title}</p>
+                <p className="break-words text-xs text-slate-500">
                   {d.name}
                   {d.size != null && ` · ${formatFileSize(d.size)}`}
                   {d.updatedAt && ` · aktualisiert ${new Date(d.updatedAt).toLocaleString('de-CH', { timeZone: 'Europe/Zurich', dateStyle: 'short', timeStyle: 'short' })}`}
                 </p>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="ml-auto flex items-center gap-1">
                 <button className="rounded-full p-2 text-slate-500 hover:bg-ice-50 hover:text-night-800" title="Herunterladen" aria-label={`${d.title} herunterladen`} onClick={() => void download(d.name)}>
                   <Download className="h-4.5 w-4.5" />
                 </button>

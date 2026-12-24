@@ -175,7 +175,7 @@ export function UsersPage() {
         <EmptyState icon={<Users className="h-6 w-6" />} title="Noch keine Benutzer" />
       ) : (
         <div className="overflow-x-auto">
-          <table className="table-clean min-w-[720px]">
+          <table className="table-clean table-stack sm:min-w-[720px]">
             <thead>
               <tr>
                 <th>Name</th>
@@ -189,12 +189,12 @@ export function UsersPage() {
             <tbody>
               {users.map((u) => (
                 <tr key={u.id} className={u.active ? '' : 'opacity-60'}>
-                  <td className="font-medium text-night-900">
+                  <td data-label="Name" className="font-medium text-night-900">
                     {u.first_name} {u.last_name}
                     {u.id === me?.id && <span className="ml-2 chip bg-ice-100 text-night-700">Du</span>}
                   </td>
-                  <td className="font-mono text-xs">{u.username}</td>
-                  <td>
+                  <td data-label="Benutzername" className="font-mono text-xs">{u.username}</td>
+                  <td data-label="Rolle">
                     {u.role === 'admin' ? (
                       <span className="chip bg-night-800 text-white">
                         <Shield className="h-3 w-3" /> Administrator
@@ -203,8 +203,8 @@ export function UsersPage() {
                       <span className="chip bg-slate-100 text-slate-700">Benutzer</span>
                     )}
                   </td>
-                  <td>{u.active ? <span className="chip bg-emerald-50 text-emerald-700">Aktiv</span> : <span className="chip bg-slate-100 text-slate-500">Deaktiviert</span>}</td>
-                  <td className="text-xs text-slate-500">
+                  <td data-label="Status">{u.active ? <span className="chip bg-emerald-50 text-emerald-700">Aktiv</span> : <span className="chip bg-slate-100 text-slate-500">Deaktiviert</span>}</td>
+                  <td data-label="Letzte Anmeldung" className="text-xs text-slate-500">
                     {u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString('de-CH', { timeZone: 'Europe/Zurich', dateStyle: 'short', timeStyle: 'short' }) : 'noch nie'}
                   </td>
                   <td>

@@ -88,7 +88,7 @@ export function RecipientsPage() {
         />
       ) : (
         <div className="overflow-x-auto">
-          <table className="table-clean min-w-[680px]">
+          <table className="table-clean table-stack sm:min-w-[680px]">
             <thead>
               <tr>
                 <th>Bezeichnung</th>
@@ -102,15 +102,15 @@ export function RecipientsPage() {
             <tbody>
               {list.map((r) => (
                 <tr key={r.id} className={r.active ? '' : 'opacity-60'}>
-                  <td className="font-medium text-night-900">{r.label}</td>
-                  <td className="text-slate-600">{r.email}</td>
-                  <td className="text-slate-500">{r.description ?? '—'}</td>
-                  <td>
+                  <td data-label="Bezeichnung" className="font-medium text-night-900">{r.label}</td>
+                  <td data-label="E-Mail-Adresse" className="text-slate-600">{r.email}</td>
+                  <td data-label="Funktion" className="text-slate-500">{r.description ?? '—'}</td>
+                  <td data-label="Standard">
                     <button onClick={() => quickToggle(r, { is_default: !r.is_default })} title="Als Standardempfänger markieren" aria-pressed={r.is_default}>
                       <Star className={`h-5 w-5 transition ${r.is_default ? 'fill-amber-400 text-amber-500' : 'text-slate-300 hover:text-amber-400'}`} />
                     </button>
                   </td>
-                  <td>
+                  <td data-label="Aktiv">
                     <input type="checkbox" className="h-4 w-4 accent-night-700" checked={r.active} onChange={() => quickToggle(r, { active: !r.active })} aria-label="Aktiv" />
                   </td>
                   <td>
