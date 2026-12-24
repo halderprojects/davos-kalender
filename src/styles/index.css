@@ -46,6 +46,9 @@
   }
   ::selection { background: rgb(127 187 230 / 0.4); }
   input, select, textarea, button { font: inherit; }
+  /* iOS gibt Datums- und Monatsfeldern eine feste Mindestbreite und lässt leere Felder zusammenfallen. */
+  input[type='date'], input[type='month'] { appearance: none; min-width: 0; max-width: 100%; }
+  input::-webkit-date-and-time-value { min-height: 1.5em; text-align: left; }
   :focus-visible { outline: 2px solid var(--color-ice-300); outline-offset: 2px; }
 }
 
@@ -92,6 +95,16 @@
   .table-clean th { @apply px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 border-b border-slate-200; }
   .table-clean td { @apply px-3 py-3 border-b border-slate-100 align-top; }
   .table-clean tr:hover td { @apply bg-ice-50; }
+
+  /* Tabellen am Handy: jede Zeile wird zu einem Block, die Spaltentitel stehen links (data-label). */
+  @media (max-width: 639px) {
+    .table-stack, .table-stack tbody, .table-stack tfoot { display: block; }
+    .table-stack thead, .table-stack td:empty { display: none; }
+    .table-stack tr { @apply block border-b border-slate-200 px-5 py-3; }
+    .table-stack td { @apply flex min-w-0 gap-3 border-0 px-0 py-1 whitespace-normal; text-align: left !important; overflow-wrap: anywhere; }
+    .table-stack td[data-label]::before { content: attr(data-label); @apply w-28 shrink-0 font-sans text-xs leading-5 font-semibold text-slate-500; }
+    .table-stack td:not([data-label]) { @apply justify-end; }
+  }
 }
 
 /* Buttons (als Utilities, damit sie per @apply kombinierbar sind) */
@@ -147,6 +160,7 @@
 @media (max-width: 640px) {
   .fc { font-size: 0.78rem; }
   .fc .fc-daygrid-day-number { padding: 4px 5px; font-size: 0.75rem; }
+  .fc .fc-day-today .fc-daygrid-day-number { min-width: 22px; height: 22px; margin: 2px; padding: 0 4px; }
   .fc .fc-col-header-cell-cushion { letter-spacing: 0.04em; }
   .fc .fc-event-main { padding: 1px 3px; }
 }
@@ -156,4 +170,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Unter 16px vergrössert iOS beim Antippen eines Feldes die ganze Seite, danach passt das Layout nicht mehr. */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px !important; }
 }
