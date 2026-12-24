@@ -42,7 +42,7 @@ export function StaysPage() {
         <FilterBar value={filter} onChange={setFilter} persons={persons} showRange />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section className="panel-light overflow-hidden" aria-label="Liste der Aufenthalte">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
             <h2 className="card-title">{filtered.length} Aufenthalte</h2>
@@ -57,26 +57,28 @@ export function StaysPage() {
               {filtered.map((b) => {
                 const isNow = b.arrival <= today && today < b.departure && b.status !== 'storniert';
                 return (
-                  <li key={b.id} className="group flex items-center gap-4 px-5 py-4 transition hover:bg-ice-50">
+                  <li key={b.id} className="group flex items-center gap-2 px-4 sm:gap-4 sm:px-5 py-4 transition hover:bg-ice-50">
                     <button onClick={() => openDetail(b.id)} className="flex min-w-0 flex-1 items-center gap-4 text-left">
-                      <span className="h-12 w-1.5 shrink-0 rounded-full" style={{ background: b.color }} />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold text-night-900">
-                          {b.title}
-                          {isNow && <span className="ml-2 chip bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">aktuell</span>}
-                        </p>
-                        <p className="text-sm text-slate-600">
-                          {weekdayShort(b.arrival)} {formatDateCH(b.arrival)} – {weekdayShort(b.departure)} {formatDateCH(b.departure)} ·{' '}
-                          {nightsLabel(nightsBetween(b.arrival, b.departure))}
-                        </p>
-                        <p className="truncate text-xs text-slate-400">
-                          Hauptperson: {b.guest_full_name} · erstellt von {creatorName(b.created_by)}
-                        </p>
+                      <span className="min-h-12 w-1.5 shrink-0 self-stretch rounded-full" style={{ background: b.color }} />
+                      <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <div className="w-full min-w-0 sm:flex-1">
+                          <p className="break-words font-semibold text-night-900">
+                            {b.title}
+                            {isNow && <span className="ml-2 chip bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">aktuell</span>}
+                          </p>
+                          <p className="text-sm text-slate-600">
+                            {weekdayShort(b.arrival)} {formatDateCH(b.arrival)} – {weekdayShort(b.departure)} {formatDateCH(b.departure)} ·{' '}
+                            {nightsLabel(nightsBetween(b.arrival, b.departure))}
+                          </p>
+                          <p className="break-words text-xs text-slate-400">
+                            Hauptperson: {b.guest_full_name} · erstellt von {creatorName(b.created_by)}
+                          </p>
+                        </div>
+                        <StatusBadge status={b.status} />
                       </div>
-                      <StatusBadge status={b.status} />
                     </button>
                     <button
-                      className="rounded-full p-2 text-slate-400 transition hover:bg-white hover:text-night-700"
+                      className="shrink-0 rounded-full p-2 text-slate-400 transition hover:bg-white hover:text-night-700"
                       title="In Outlook übernehmen (.ics)"
                       aria-label="In Outlook übernehmen"
                       onClick={() => downloadIcs(b, settings?.apartment_name)}

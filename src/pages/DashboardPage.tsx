@@ -27,7 +27,7 @@ function inDays(from: string, to: string): string {
 function StatCard({ icon, label, value, hint, delay = 0 }: { icon: React.ReactNode; label: string; value: React.ReactNode; hint?: React.ReactNode; delay?: number }) {
   return (
     <div className="glass animate-rise rounded-3xl p-4 text-white sm:p-5 transition hover:-translate-y-0.5" style={{ animationDelay: `${delay}ms` }}>
-      <div className="flex items-center gap-2 text-ice-200">
+      <div className="flex items-center gap-2 text-ice-200 [&>svg]:shrink-0">
         {icon}
         <span className="eyebrow text-[9px] sm:text-[11px]">{label}</span>
       </div>
@@ -114,7 +114,7 @@ export function DashboardPage() {
 
       <DocumentsCard />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         {/* Nur einblenden: Beim Vergrössern (animate-rise) würde FullCalendar zu schmale Balken messen. */}
         <section className="glass animate-fade-in rounded-[28px] p-3 sm:p-5" aria-label="Kalender">
           {loading ? <div className="rounded-3xl bg-white/90"><LoadingBlock label="Kalender wird geladen …" /></div> : <CalendarView bookings={bookings} />}
@@ -145,8 +145,8 @@ export function DashboardPage() {
                       <span className="text-[10px] text-slate-500">{new Intl.DateTimeFormat('de-CH', { month: 'short', timeZone: 'UTC' }).format(new Date(b.arrival))}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{b.title}</p>
-                      <p className="truncate text-xs text-ice-100/80">{b.guest_full_name}</p>
+                      <p className="break-words font-semibold">{b.title}</p>
+                      <p className="break-words text-xs text-ice-100/80">{b.guest_full_name}</p>
                       <p className="text-xs text-ice-100/80">
                         {formatDateCH(b.arrival)} – {formatDateCH(b.departure)} · {nightsLabel(nightsBetween(b.arrival, b.departure))}
                       </p>
@@ -161,7 +161,7 @@ export function DashboardPage() {
           {upcoming[0] && (
             <div className="mt-4 rounded-2xl bg-white/90 p-3 text-night-900">
               <p className="text-xs text-slate-500">Nächste Anreise</p>
-              <p className="font-semibold">{upcoming[0].guest_full_name}</p>
+              <p className="break-words font-semibold">{upcoming[0].guest_full_name}</p>
               <div className="mt-1 flex items-center justify-between">
                 <span className="text-sm">{inDays(today, upcoming[0].arrival)}</span>
                 <StatusBadge status={upcoming[0].status} />
