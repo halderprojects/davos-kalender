@@ -107,7 +107,7 @@ export function Layout() {
         ))}
         <button
           onClick={() => openCreate()}
-          className="-mt-7 flex h-14 w-14 items-center justify-center rounded-full bg-ice-100 text-night-900 shadow-xl shadow-night-950/40 ring-4 ring-night-900/60 transition active:scale-95"
+          className="-mt-7 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ice-100 text-night-900 shadow-xl shadow-night-950/40 ring-4 ring-night-900/60 transition active:scale-95"
           aria-label="Neuer Aufenthalt"
         >
           <Plus className="h-6 w-6" />
@@ -127,7 +127,7 @@ function MobileLink({ to, icon, label, end }: { to: string; icon: ReactNode; lab
     <NavLink
       to={to}
       end={end}
-      className={({ isActive }) => `flex flex-col items-center gap-0.5 rounded-2xl px-2.5 py-1 text-[10px] font-medium transition ${isActive ? 'text-white' : 'text-ice-300/80'}`}
+      className={({ isActive }) => `flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] min-[360px]:px-2.5 font-medium transition ${isActive ? 'text-white' : 'text-ice-300/80'}`}
     >
       {icon}
       {label}

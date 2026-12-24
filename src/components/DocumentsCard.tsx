@@ -42,10 +42,12 @@ export function DocumentsCard() {
       <p className="mb-4 text-sm text-ice-100/85">Wohnungsinfos, Gästekarten, Checkout-Checkliste und mehr zum Herunterladen.</p>
       <div className="flex flex-wrap gap-2">
         {docs.map((d) => (
-          <button key={d.name} className="btn-ice" onClick={() => void download(d.name)} disabled={busy === d.name}>
-            {busy === d.name ? <Spinner className="h-4 w-4" /> : <Download className="h-4 w-4" />}
-            {d.title}
-            {d.size != null && <span className="text-xs font-normal opacity-70">PDF · {formatFileSize(d.size)}</span>}
+          <button key={d.name} className="btn-ice max-w-full whitespace-normal rounded-3xl text-left" onClick={() => void download(d.name)} disabled={busy === d.name}>
+            {busy === d.name ? <Spinner className="h-4 w-4 shrink-0" /> : <Download className="h-4 w-4 shrink-0" />}
+            <span className="min-w-0 break-words">
+              {d.title}
+              {d.size != null && <span className="ml-2 whitespace-nowrap text-xs font-normal opacity-70">PDF · {formatFileSize(d.size)}</span>}
+            </span>
           </button>
         ))}
       </div>

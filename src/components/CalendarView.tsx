@@ -164,13 +164,13 @@ export function CalendarView({ bookings, height = 'auto', initialView }: { booki
               onChange={(e) => e.target.value && goTo(e.target.value)}
             />
           </label>
-          <div className="flex rounded-full bg-white p-1 shadow-sm ring-1 ring-slate-200" role="tablist" aria-label="Ansicht">
+          <div className="flex w-full rounded-full bg-white p-1 shadow-sm ring-1 ring-slate-200 sm:w-auto" role="tablist" aria-label="Ansicht">
             {VIEWS.map((v) => (
               <button
                 key={v.id}
                 role="tab"
                 aria-selected={view === v.id}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition sm:px-4 ${view === v.id ? 'bg-night-800 text-white shadow' : 'text-night-800 hover:bg-ice-100'}`}
+                className={`flex-auto rounded-full px-1.5 py-1.5 text-sm font-semibold transition sm:px-4 ${view === v.id ? 'bg-night-800 text-white shadow' : 'text-night-800 hover:bg-ice-100'}`}
                 onClick={() => showView(v.id)}
               >
                 {v.label}
